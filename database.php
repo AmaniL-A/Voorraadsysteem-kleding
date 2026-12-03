@@ -2,8 +2,11 @@
 
 require("database/config.php");
 
-$query = "SELECT * FROM clothingType";
-$stmt = $conn->prepare($query);
+$typeQuery = "SELECT * FROM clothingType";
+$clothingQuery = "SELECT * FROM clothing";
+$categoryQuery = "SELECT * FROM category";
+
+$stmt = $conn->prepare($typeQuery);
 $stmt->execute();
 
 // Puts all results in an array

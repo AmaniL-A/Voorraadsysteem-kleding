@@ -19,5 +19,7 @@
 <?php } else { ?>
 <p>Geen resultaten</p>
 <?php } ?>
+<button><a href="../add_category.php">Voeg een categorie toe!</a></button>
+<button><a href="../add_newItem.php">Voeg toe!</a></button>
 </body>
 </html>

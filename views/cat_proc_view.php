@@ -9,5 +9,6 @@
 </head>
 <body>
 <p><?php $result ?></p>
+<a href="../database.php">Back</a>
 </body>
 </html>
