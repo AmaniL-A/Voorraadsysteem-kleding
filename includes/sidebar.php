@@ -16,7 +16,7 @@ $menu = [
 
     <a class="merk merk--klein" href="overzicht.php" aria-label="This is Free Fashion en Zadkine, naar overzicht">
         <span class="merk__woord">
-            <span class="merk__regel merk__regel--1"><span>This</span><span>is</span></span>
+            <span class="merk__regel merk__regel--1">This is</span>
             <span class="merk__regel merk__regel--2">Free</span>
             <span class="merk__regel merk__regel--3">
                 <span>Fashion</span>

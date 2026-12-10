@@ -44,7 +44,7 @@ include 'includes/head.php';
 
 <div class="merk merk--groot">
     <div class="merk__woord">
-        <span class="merk__regel merk__regel--1"><span>This</span><span>is</span></span>
+        <span class="merk__regel merk__regel--1">This is</span>
         <span class="merk__regel merk__regel--2">Free</span>
         <span class="merk__regel merk__regel--3">
             <span>Fashion</span>

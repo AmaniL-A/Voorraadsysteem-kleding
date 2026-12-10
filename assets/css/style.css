@@ -31,7 +31,6 @@ img { display: block; }
   line-height: 0.9;
 }
 .merk__regel { display: flex; align-items: center; }
-.merk__regel--1 { justify-content: space-between; }
 .merk__logo { margin-left: auto; }
 .merk__sub {
   margin: 0;
