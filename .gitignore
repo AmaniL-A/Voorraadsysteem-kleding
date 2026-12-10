@@ -1,3 +1,6 @@
 dashboard/
 .DS_Store
 .idea/
+.gitignore
+test.php
+test_view.php

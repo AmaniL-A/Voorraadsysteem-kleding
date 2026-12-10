@@ -2,9 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
@@ -15,40 +13,50 @@
     <input type="radio" id="dames" name="gender" value="Dames"><br/>
     <label for="heren">Heren</label>
     <input type="radio" id="heren" name="gender" value="Heren"><br/>
-    <p>Categorieeën</p>
-    <?php
-    if ($rowAmount > 0) {
-        // loop through categories
-        forEach ($result as $row) { ?>
-            <label for="<?= $row['categoryName'] ?>"><?= $row['categoryName'] ?></label>
-            <input type="radio" id="<?= $row['categoryName'] ?>" name="category" value="<?= $row['categoryName'] ?>" onclick='show("<?= $row['categoryName'] ?>")'><br/>
-            <!-- Loop through types -->
-            <div id="<?= $row['categoryName'] ?>Options" class="types" style="display: none">
+
+    <p>Categorieën</p>
+    <?php if ($rowAmount > 0) { ?>
+        <?php foreach ($result as $row) {
+            $catID = (int)$row['categoryID'];
+            $catName = htmlspecialchars($row['categoryName']);
+            ?>
+            <label for="cat<?= $catID ?>"><?= $catName ?></label>
+            <input type="radio" id="cat<?= $catID ?>" name="category"
+                   value="<?= $catName ?>" onclick="show(<?= $catID ?>)"><br/>
+
+            <div id="types<?= $catID ?>" class="types" style="display: none">
                 <p>Types</p>
-                <?php foreach ($typeResult as $typeResultRow) {
-                    if ($row['categoryID'] == $catyResult['clothingTypeID']) {?>
-                    <b><label for="<?= $typeResultRow['typeName'] ?>"><?= $typeResultRow['typeName']?></label></b>
-                        <input type="radio" id="<?= $typeResultRow['typeName'] ?>" name="type" value="<?= $typeResultRow['typeName'] ?>"><br/>
-                <?php
-                }
-                }
-                ?>
+                <?php if (!empty($typesByCategory[$catID])) {
+                    foreach ($typesByCategory[$catID] as $type) {
+                        $typeName = htmlspecialchars($type['typeName']);
+                        ?>
+                        <label for="type<?= $catID ?>_<?= (int)$type['clothingTypeID'] ?>"><b><?= $typeName ?></b></label>
+                        <input type="radio"
+                               id="type<?= $catID ?>_<?= (int)$type['clothingTypeID'] ?>"
+                               name="type" value="<?= $typeName ?>"><br/>
+                    <?php }
+                } else { ?>
+                    <p>Geen types voor deze categorie</p>
+                <?php } ?>
                 <p>---</p>
             </div>
-            <?php }
-        } else { ?>
+        <?php } ?>
+    <?php } else { ?>
         <p>Geen resultaten</p>
     <?php } ?>
+
     <input type="submit">
 </form>
+
 <script>
-    // its supposed to show/hide types but it doesnt hide
-    function show(a){
-        if (document.getElementById(a).checked){
-            document.getElementById(a + "Options").style.display = 'block';
-        } else {
-            document.getElementById(a + "Options").style.display = 'none';
-        }
+    function show(categoryID) {
+        // Hide all type lists and uncheck any type chosen in a previous category
+        document.querySelectorAll('.types').forEach(function (div) {
+            div.style.display = 'none';
+            div.querySelectorAll('input[type=radio]').forEach(function (r) { r.checked = false; });
+        });
+        // Show the one that belongs to the clicked category
+        document.getElementById('types' + categoryID).style.display = 'block';
     }
 </script>
 </body>
