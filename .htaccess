@@ -1,0 +1,8 @@
+# Alleen de website zelf is te bereiken. Broncode-geschiedenis (.git), instellingen,
+# databasebestanden en de oude prototypes (zonder inlogcontrole) geven 404.
+Options -Indexes
+
+RedirectMatch 404 (?i)/\.(git|gitignore|idea|DS_Store|htaccess)(/|$)
+RedirectMatch 404 (?i)/(includes|database|views|Project|dashboard)(/|$)
+RedirectMatch 404 (?i)/(add_category|add_category_process|add_newItem|database)\.php$
+RedirectMatch 404 (?i)\.(sql|md|log|bak)$

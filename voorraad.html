@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Voorraad · TFFS voorraadsysteem</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+    <meta name="theme-color" content="#d70391">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <div class="sidebar" data-sidebar></div>
+
+    <main class="main">
+        <div data-flash hidden></div>
+
+        <div class="paginakop">
+            <h1>Voorraad</h1>
+            <p class="paginakop__uitleg" data-kop></p>
+        </div>
+
+        <form class="snelbalk" data-snelform>
+            <label class="snelbalk__label" for="snelcode">Snel uitgeven</label>
+            <div class="snelbalk__veld">
+                <input type="text" id="snelcode" name="code" placeholder="Typ een code, bijv. DAH14" autocomplete="off">
+                <button type="submit" class="snelbalk__knop">Uitgeven <span data-icoon="pijl"></span></button>
+            </div>
+        </form>
+
+        <div class="kolommen">
+
+            <form class="kolom--smal filters" data-filters>
+                <div class="zoekveld">
+                    <label class="visueel-verborgen" for="zoek">Zoek in de voorraad</label>
+                    <input type="search" id="zoek" name="zoek" placeholder="Code, merk, kleur, soort" autocomplete="off">
+                    <button type="button" class="knop-icoon" aria-label="Zoeken" data-zoekknop data-icoon="zoeken"></button>
+                </div>
+
+                <button type="button" class="filters__knop" data-filterknop aria-expanded="false" aria-controls="filterrest">
+                    Filters <span data-filteraantal></span>
+                    <span class="filters__pijl" data-icoon="chevron-neer"></span>
+                </button>
+
+                <div class="filters__rest" id="filterrest">
+                <button type="button" class="toggle toggle--ster" data-special aria-pressed="false">
+                    <span data-ster></span> Alleen bijzondere
+                </button>
+
+                <div class="filtergroep" data-statusgroep>
+                    <span class="filtergroep__kop">Status</span>
+                </div>
+
+                <div class="filtergroep">
+                    <span class="filtergroep__kop">Afdeling</span>
+                    <label class="vinkje"><input type="checkbox" name="afdeling" value="D"> Dames</label>
+                    <label class="vinkje"><input type="checkbox" name="afdeling" value="H"> Heren</label>
+                </div>
+
+                <div class="veld">
+                    <label for="categorie">Categorie</label>
+                    <select id="categorie" name="categorie" data-categorie><option value="">Alle categorieën</option></select>
+                </div>
+
+                <div class="veld">
+                    <label for="maattype">Soort maat</label>
+                    <select id="maattype" name="maattype" data-maattype><option value="">Alle</option></select>
+                </div>
+
+                <div class="veld">
+                    <label for="week">Ophangweek</label>
+                    <select id="week" name="week" data-week><option value="">Alle weken</option></select>
+                </div>
+                </div>
+            </form>
+
+            <div class="kolom--hoofd" data-lijst></div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<dialog class="venster detail" data-detail aria-labelledby="detailcode">
+    <button type="button" class="venster__kruis" data-detailsluit aria-label="Sluiten">&times;</button>
+    <div data-detailinhoud></div>
+</dialog>
+
+<dialog class="venster" data-reserveervenster aria-labelledby="reserveerkop">
+    <button type="button" class="venster__kruis" data-sluit="reserveer" aria-label="Sluiten">&times;</button>
+    <h2 class="venster__kop" id="reserveerkop">Reserveren</h2>
+    <p class="venster__stuk" data-reserveerstuk></p>
+
+    <form class="venster__form" data-reserveerform>
+        <div class="veld" data-voorveld hidden>
+            <label for="reserveervoor">Voor wie hang je het apart?</label>
+            <select id="reserveervoor" data-reserveervoor></select>
+        </div>
+
+        <div class="veld" data-dagenveld hidden>
+            <label for="reserveerdagen">Hoe lang blijft het hangen?</label>
+            <select id="reserveerdagen" data-reserveerdagen></select>
+        </div>
+
+        <p class="venster__uitleg" data-reserveeruitleg></p>
+
+        <div class="venster__acties">
+            <button type="button" class="knop-secundair" data-sluit="reserveer">Annuleren</button>
+            <button type="submit" class="knop-primair">
+                Reserveren
+                <span class="knop-primair__vierkant" data-icoon="vink"></span>
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="venster" data-uitgeefvenster aria-labelledby="uitgeefkop">
+    <button type="button" class="venster__kruis" data-sluit="uitgeef" aria-label="Sluiten">&times;</button>
+    <h2 class="venster__kop" id="uitgeefkop">Uitgeven</h2>
+    <p class="venster__stuk" data-uitgeefstuk></p>
+
+    <form class="venster__form" data-uitgeefform>
+        <div class="veld" data-aanveld hidden>
+            <label for="uitgeefaan">Aan wie geef je het mee?</label>
+            <select id="uitgeefaan" data-uitgeefaan required></select>
+        </div>
+
+        <p class="venster__uitleg" data-uitgeefuitleg></p>
+
+        <div class="venster__acties">
+            <button type="button" class="knop-secundair" data-sluit="uitgeef">Annuleren</button>
+            <button type="submit" class="knop-primair">
+                Uitgeven
+                <span class="knop-primair__vierkant" data-icoon="vink"></span>
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="assets/js/iconen.js"></script>
+<script src="assets/js/lijsten.js"></script>
+<script src="assets/js/opmaak.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/voorraad.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kleding invoeren · TFFS voorraadsysteem</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+    <meta name="theme-color" content="#d70391">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <div class="sidebar" data-sidebar></div>
+
+    <main class="main">
+        <div data-flash hidden></div>
+
+        <div class="paginakop">
+            <h1>Kleding invoeren</h1>
+            <p class="paginakop__uitleg"><span class="stapteller" data-stapteller>Stap 1 van 4</span></p>
+        </div>
+
+        <ol class="stepper">
+            <li><button type="button" class="stap" data-naar="1"><span class="stap__nummer">1</span><span class="stap__label">Afdeling</span></button></li>
+            <li><button type="button" class="stap" data-naar="2" disabled><span class="stap__nummer">2</span><span class="stap__label">Categorie</span></button></li>
+            <li><button type="button" class="stap" data-naar="3" disabled><span class="stap__nummer">3</span><span class="stap__label">Item</span></button></li>
+            <li><button type="button" class="stap" data-naar="4" disabled><span class="stap__nummer">4</span><span class="stap__label">Details</span></button></li>
+        </ol>
+
+        <form class="kolommen" data-invoerformulier>
+
+            <div class="kolom--hoofd">
+
+                <section class="stappaneel" data-paneel="1">
+                    <h2 class="stapkop">Dames of heren?</h2>
+                    <div class="afdelingen">
+                        <button type="button" class="afdelingtegel" data-afdeling="D" aria-pressed="false">
+                            <span class="afdelingtegel__letter">D</span>
+                            <span class="afdelingtegel__naam">Dames</span>
+                        </button>
+                        <button type="button" class="afdelingtegel" data-afdeling="H" aria-pressed="false">
+                            <span class="afdelingtegel__letter">H</span>
+                            <span class="afdelingtegel__naam">Heren</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="stappaneel" data-paneel="2" hidden>
+                    <h2 class="stapkop">Welke categorie?</h2>
+                    <div class="tegels" data-categorieen></div>
+                    <button type="button" class="knop-klein stap-terug" data-terug="1" data-icoon="pijl-terug"> Terug</button>
+                </section>
+
+                <section class="stappaneel" data-paneel="3" hidden>
+                    <h2 class="stapkop">Welk item?</h2>
+                    <div class="tegels" data-items></div>
+                    <button type="button" class="knop-klein stap-terug" data-terug="2" data-icoon="pijl-terug"> Terug</button>
+                </section>
+
+                <section class="stappaneel" data-paneel="4" hidden>
+                    <h2 class="stapkop">Laatste details</h2>
+
+                    <div class="veld">
+                        <span class="veld__label">Soort maat</span>
+                        <div class="toggles" data-maattypes></div>
+                    </div>
+
+                    <div class="veld">
+                        <span class="veld__label">Maat · <span data-maathint class="veld__optioneel"></span></span>
+                        <div class="maten" data-maten></div>
+                    </div>
+
+                    <div class="specialblok" data-specialblok>
+                        <button type="button" class="toggle toggle--ster" data-specialknop aria-pressed="false">
+                            <span data-ster></span> <span data-specialtekst>Markeer als bijzonder</span>
+                        </button>
+                        <p class="specialblok__uitleg">Een stuk dat opvalt: vintage, designer of iets zeldzaams.
+                            Je vindt ze apart terug in de voorraad. Dit staat los van de categorie Special,
+                            die is voor kleding die nergens anders in past.</p>
+                    </div>
+
+                    <div class="veldrij">
+                        <div class="veld">
+                            <label for="kleur">Kleur</label>
+                            <select id="kleur" name="kleur" data-kleur></select>
+                        </div>
+                        <div class="veld">
+                            <label for="staat">Staat</label>
+                            <select id="staat" name="staat" data-staat></select>
+                        </div>
+                        <div class="veld">
+                            <label for="merk">Merk <span class="veld__optioneel">(optioneel)</span></label>
+                            <input type="text" id="merk" name="merk" maxlength="60">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="knop-primair">
+                        Opslaan in voorraad
+                        <span class="knop-primair__vierkant" data-icoon="vink"></span>
+                    </button>
+                    <button type="button" class="knop-klein stap-terug" data-terug="3" data-icoon="pijl-terug"> Terug</button>
+                </section>
+
+            </div>
+
+            <aside class="kolom--formulier">
+                <h2 class="sectiekop sectiekop--klein">Jouw keuze</h2>
+                <dl class="keuze">
+                    <div class="keuze__rij"><dt>Afdeling</dt><dd data-keuze="afdeling">Nog kiezen</dd></div>
+                    <div class="keuze__rij"><dt>Categorie</dt><dd data-keuze="categorie">Nog kiezen</dd></div>
+                    <div class="keuze__rij"><dt>Item</dt><dd data-keuze="item">Nog kiezen</dd></div>
+                    <div class="keuze__rij"><dt>Maat</dt><dd data-keuze="maat">Nog kiezen</dd></div>
+                    <div class="keuze__rij"><dt>Bijzonder</dt><dd data-keuze="special">Nog kiezen</dd></div>
+                </dl>
+
+                <div class="codeblok">
+                    <div class="codeblok__kop">
+                        <span class="codeblok__label">Code</span>
+                        <span class="weekchip" data-week></span>
+                    </div>
+                    <p class="codeblok__code" data-codepreview>···</p>
+                    <p class="special" data-codespecial hidden><span data-ster></span> Bijzonder</p>
+                    <p class="codeblok__noot">Stickers printen komt in een latere fase.</p>
+                </div>
+            </aside>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="assets/js/iconen.js"></script>
+<script src="assets/js/lijsten.js"></script>
+<script src="assets/js/opmaak.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/invoeren.js"></script>
+</body>
+</html>

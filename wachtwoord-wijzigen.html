@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nieuw wachtwoord · TFFS voorraadsysteem</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+    <meta name="theme-color" content="#d70391">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="inloggen">
+<div class="merk merk--groot">
+    <div class="merk__woord">
+        <span class="merk__regel merk__regel--1">This is</span>
+        <span class="merk__regel merk__regel--2">Free</span>
+        <span class="merk__regel merk__regel--3">
+            <span>Fashion</span>
+            <img class="merk__logo" src="assets/img/zadkine-logo.jpg" alt="Zadkine">
+        </span>
+    </div>
+    <p class="merk__sub">Shop · voorraadsysteem</p>
+</div>
+
+<div class="kaart">
+    <div class="kaart__kop">
+        <h1>Nieuw wachtwoord</h1>
+        <p data-uitleg>Je bent ingelogd met een tijdelijk wachtwoord. Kies nu je eigen wachtwoord van minstens 8 tekens.</p>
+    </div>
+
+    <form class="formulier" data-wwform>
+        <p class="fout" role="alert" data-fout hidden></p>
+
+        <div class="veld" data-huidigveld hidden>
+            <label for="huidig">Huidig wachtwoord</label>
+            <input type="password" id="huidig" name="huidig" autocomplete="current-password">
+        </div>
+        <div class="veld">
+            <label for="nieuw">Nieuw wachtwoord</label>
+            <input type="password" id="nieuw" name="nieuw" minlength="8" required autocomplete="new-password">
+        </div>
+        <div class="veld">
+            <label for="herhaal">Herhaal wachtwoord</label>
+            <input type="password" id="herhaal" name="herhaal" minlength="8" required autocomplete="new-password">
+        </div>
+        <button type="submit" class="knop-wit">Opslaan</button>
+        <a class="link-klein" href="overzicht.html" data-terug hidden>Terug zonder wijzigen</a>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="assets/js/iconen.js"></script>
+<script src="assets/js/lijsten.js"></script>
+<script src="assets/js/opmaak.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/wachtwoord.js"></script>
+</body>
+</html>

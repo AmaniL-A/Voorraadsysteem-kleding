@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Classificaties · TFFS voorraadsysteem</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+    <meta name="theme-color" content="#d70391">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <div class="sidebar" data-sidebar></div>
+
+    <main class="main">
+        <div data-flash hidden></div>
+
+        <div class="paginakop">
+            <h1>Classificaties</h1>
+            <p class="paginakop__uitleg">Categorieën en items waaruit studenten kiezen bij invoeren. <strong>Alleen docenten.</strong></p>
+        </div>
+
+        <div class="kolommen">
+
+            <section class="kolom--hoofd">
+                <div class="toggles">
+                    <button type="button" class="toggle" data-afdelingknop="D">D · Dames</button>
+                    <button type="button" class="toggle" data-afdelingknop="H">H · Heren</button>
+                </div>
+
+                <div class="catlijst" data-catlijst></div>
+
+                <p class="veld__hint"><strong>Roze letter</strong> = die letter wordt ook door een andere categorie of ander item gebruikt.</p>
+            </section>
+
+            <form class="kolom--formulier formulierblok" data-classificatieform>
+                <h2>Toevoegen</h2>
+
+                <div class="veld">
+                    <span class="veld__label">Wat voeg je toe?</span>
+                    <div class="toggles">
+                        <button type="button" class="toggle" data-soortknop="categorie" aria-pressed="true">Categorie</button>
+                        <button type="button" class="toggle" data-soortknop="item" aria-pressed="false">Item</button>
+                    </div>
+                </div>
+
+                <div class="veld">
+                    <label for="f_afdeling">Afdeling</label>
+                    <select id="f_afdeling" name="afdeling" data-fafdeling>
+                        <option value="D">Dames</option>
+                        <option value="H">Heren</option>
+                    </select>
+                </div>
+
+                <div class="veld" data-categorieveld hidden>
+                    <label for="f_categorie">Categorie</label>
+                    <select id="f_categorie" name="categorie" data-fcategorie></select>
+                </div>
+
+                <div class="veld">
+                    <label for="f_naam">Naam</label>
+                    <input type="text" id="f_naam" name="naam" data-fnaam placeholder="Bijv. Petten" maxlength="30" required>
+                </div>
+
+                <div class="letterrij">
+                    <div class="veld">
+                        <label for="f_letter">Letter</label>
+                        <input type="text" id="f_letter" name="letter" maxlength="1" class="letterveld" data-fletter required>
+                    </div>
+                    <p class="letterstatus" data-letterstatus>Typ een naam, dan stellen we een vrije letter voor.</p>
+                </div>
+
+                <div class="veld" data-maattypeveld>
+                    <label for="f_maattype">Soort maat</label>
+                    <select id="f_maattype" name="maattype" data-fmaattype></select>
+                </div>
+
+                <div class="voorbeeldblok">
+                    <span class="voorbeeldblok__label">Codes worden</span>
+                    <span class="voorbeeldblok__codes" data-voorbeeld>DAP1, DAP2, DAP3</span>
+                </div>
+
+                <button type="submit" class="knop-primair">
+                    Toevoegen
+                    <span class="knop-primair__vierkant" data-icoon="plus"></span>
+                </button>
+                <p class="veld__hint">Een letter ligt vast zodra er kleding mee is ingevoerd, want hij staat in de codes.</p>
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="assets/js/iconen.js"></script>
+<script src="assets/js/lijsten.js"></script>
+<script src="assets/js/opmaak.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/classificaties.js"></script>
+</body>
+</html>

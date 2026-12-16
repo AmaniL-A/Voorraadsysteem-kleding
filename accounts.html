@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accounts · TFFS voorraadsysteem</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+    <meta name="theme-color" content="#d70391">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <div class="sidebar" data-sidebar></div>
+
+    <main class="main">
+        <div data-flash hidden></div>
+
+        <div class="paginakop">
+            <div>
+                <span class="admintag">Admin</span>
+                <h1>Accounts</h1>
+            </div>
+            <p class="paginakop__uitleg">Alleen jij kunt hier komen. Maak accounts voor studenten en docenten van International Business &amp; Fashion.</p>
+        </div>
+
+        <section class="cijfers" aria-label="Accounts in cijfers" data-cijfers></section>
+
+        <div class="kolommen">
+
+            <section class="kolom--hoofd">
+                <form class="accountfilters" data-zoekform>
+                    <div class="toggles">
+                        <button type="button" class="toggle" data-rolfilter="alle">Alle</button>
+                        <button type="button" class="toggle" data-rolfilter="student">Studenten</button>
+                        <button type="button" class="toggle" data-rolfilter="docent">Docenten</button>
+                    </div>
+                    <div class="zoekveld">
+                        <label class="visueel-verborgen" for="zoek">Zoek op naam</label>
+                        <input type="search" id="zoek" name="zoek" placeholder="Zoek op naam">
+                        <button type="submit" class="knop-icoon" aria-label="Zoeken" data-icoon="zoeken"></button>
+                    </div>
+                </form>
+
+                <div class="accountlijst" data-lijst></div>
+            </section>
+
+            <form class="kolom--formulier formulierblok" data-accountform>
+                <h2>Account aanmaken</h2>
+
+                <div class="veld">
+                    <span class="veld__label">Rol</span>
+                    <div class="toggles">
+                        <button type="button" class="toggle toggle--groot" data-rolknop="student" aria-pressed="true">Student</button>
+                        <button type="button" class="toggle toggle--groot" data-rolknop="docent" aria-pressed="false">Docent</button>
+                    </div>
+                </div>
+
+                <div class="veldrij">
+                    <div class="veld">
+                        <label for="voornaam">Voornaam</label>
+                        <input type="text" id="voornaam" name="voornaam" required>
+                    </div>
+                    <div class="veld">
+                        <label for="achternaam">Achternaam</label>
+                        <input type="text" id="achternaam" name="achternaam" required>
+                    </div>
+                </div>
+
+                <div class="veld">
+                    <span class="veld__label">Inlognaam</span>
+                    <p class="veld__hint" data-inlogvoorbeeld>De student logt in met zijn voor- en
+                        achternaam. Er is geen e-mailadres nodig.</p>
+                </div>
+
+                <div class="veld">
+                    <label for="wachtwoord">Tijdelijk wachtwoord</label>
+                    <div class="wwrij">
+                        <input type="text" id="wachtwoord" name="wachtwoord" readonly data-wachtwoord>
+                        <button type="button" class="knop-klein" data-nieuwww>Nieuw</button>
+                    </div>
+                </div>
+
+                <label class="vinkje">
+                    <input type="checkbox" name="moet_wijzigen" value="1" checked>
+                    Moet wachtwoord wijzigen bij eerste keer inloggen
+                </label>
+
+                <button type="submit" class="knop-primair">
+                    <span data-knoptekst>Student-account aanmaken</span>
+                    <span class="knop-primair__vierkant" data-icoon="plus"></span>
+                </button>
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+<dialog class="venster" data-gegevensvenster aria-labelledby="gegevenskop">
+    <button type="button" class="venster__kruis" data-gegevenssluit aria-label="Sluiten">&times;</button>
+    <h2 class="venster__kop" id="gegevenskop" data-gegevenskop>Account aangemaakt</h2>
+
+    <div class="venster__form">
+        <p class="venster__uitleg">Schrijf dit over en geef het aan de persoon zelf.
+            Het wachtwoord is hierna niet meer op te vragen, alleen opnieuw te maken.</p>
+
+        <dl class="detail__lijst">
+            <div class="detail__rij"><dt>Naam</dt><dd data-gnaam></dd></div>
+            <div class="detail__rij"><dt>Inloggen met</dt><dd data-ginlog></dd></div>
+            <div class="detail__rij"><dt>Wachtwoord</dt><dd><span class="venster__ww" data-gww></span></dd></div>
+        </dl>
+
+        <div class="venster__acties">
+            <button type="button" class="knop-primair" data-gegevenssluit>
+                Genoteerd
+                <span class="knop-primair__vierkant" data-icoon="vink"></span>
+            </button>
+        </div>
+    </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="assets/js/iconen.js"></script>
+<script src="assets/js/lijsten.js"></script>
+<script src="assets/js/opmaak.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/accounts.js"></script>
+</body>
+</html>

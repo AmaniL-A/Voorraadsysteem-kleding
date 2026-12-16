@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overzicht · TFFS voorraadsysteem</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+    <meta name="theme-color" content="#d70391">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <div class="sidebar" data-sidebar></div>
+
+    <main class="main">
+        <div data-flash hidden></div>
+
+        <div class="kop">
+            <div class="kop__tekst">
+                <p class="kop__groet" data-begroeting></p>
+                <h1 data-week></h1>
+            </div>
+            <a class="knopblok" href="invoeren.html">
+                Nieuw kledingstuk
+                <span class="knopblok__vierkant" data-icoon="plus"></span>
+            </a>
+        </div>
+
+        <section class="cijfers" aria-label="Kerncijfers" data-cijfers></section>
+
+        <div class="onderkant">
+
+            <section class="acties" data-acties>
+                <h2 class="sectiekop">Wat ga je doen?</h2>
+            </section>
+
+            <aside class="zijkant">
+
+                <div class="blok" data-netbinnen>
+                    <div class="blok__kop">
+                        <h2>Net binnen</h2>
+                        <a class="blok__alles" href="voorraad.html">Alles</a>
+                    </div>
+                </div>
+
+                <div class="hertelling">
+                    <span class="hertelling__label">Laatste hertelling</span>
+                    <p class="hertelling__tekst" data-hertelling></p>
+                    <a class="hertelling__knop" href="hertelling.html">Nieuwe telling</a>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="assets/js/iconen.js"></script>
+<script src="assets/js/lijsten.js"></script>
+<script src="assets/js/opmaak.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/overzicht.js"></script>
+</body>
+</html>

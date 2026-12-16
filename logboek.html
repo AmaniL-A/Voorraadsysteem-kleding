@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Logboek · TFFS voorraadsysteem</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+    <meta name="theme-color" content="#d70391">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <div class="sidebar" data-sidebar></div>
+
+    <main class="main">
+        <div data-flash hidden></div>
+
+        <div class="paginakop">
+            <div>
+                <span class="admintag">Admin</span>
+                <h1>Logboek</h1>
+            </div>
+            <p class="paginakop__uitleg" data-kop></p>
+        </div>
+
+        <div class="kolommen">
+
+            <form class="kolom--smal filters" data-filters>
+                <div class="zoekveld">
+                    <label class="visueel-verborgen" for="zoek">Zoek in het logboek</label>
+                    <input type="search" id="zoek" name="zoek" placeholder="Code, naam of soort" autocomplete="off">
+                    <button type="button" class="knop-icoon" aria-label="Zoeken" data-zoekknop data-icoon="zoeken"></button>
+                </div>
+
+                <div class="filtergroep" data-actiegroep>
+                    <span class="filtergroep__kop">Handeling</span>
+                </div>
+
+                <div class="veld">
+                    <label for="persoon">Wie</label>
+                    <select id="persoon" name="persoon" data-persoon><option value="">Iedereen</option></select>
+                </div>
+
+                <div class="veld">
+                    <label for="dagen">Periode</label>
+                    <select id="dagen" name="dagen" data-dagen>
+                        <option value="1">Vandaag</option>
+                        <option value="7">Afgelopen week</option>
+                        <option value="30" selected>Afgelopen maand</option>
+                        <option value="90">Afgelopen drie maanden</option>
+                        <option value="0">Alles</option>
+                    </select>
+                </div>
+            </form>
+
+            <div class="kolom--hoofd" data-lijst></div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="assets/js/iconen.js"></script>
+<script src="assets/js/lijsten.js"></script>
+<script src="assets/js/opmaak.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/logboek.js"></script>
+</body>
+</html>

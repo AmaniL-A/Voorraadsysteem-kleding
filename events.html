@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Events · TFFS voorraadsysteem</title>
+    <link rel="icon" href="assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+    <meta name="theme-color" content="#d70391">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app">
+
+    <div class="sidebar" data-sidebar></div>
+
+    <main class="main">
+        <div data-flash hidden></div>
+
+        <div class="paginakop">
+            <h1>Events</h1>
+            <p class="paginakop__uitleg">Activiteiten rond de shop, zoals ruilmomenten en pop-ups. <strong data-aantal>0</strong> gepland.</p>
+        </div>
+
+        <div class="kolommen">
+
+            <section class="kolom--hoofd" data-lijst>
+                <h2 class="sectiekop">Komende events</h2>
+            </section>
+
+            <form class="kolom--formulier formulierblok" data-eventform hidden>
+                <h2>Event toevoegen</h2>
+
+                <div class="veld">
+                    <label for="naam">Naam</label>
+                    <input type="text" id="naam" name="naam" maxlength="120" required>
+                </div>
+
+                <div class="veldrij">
+                    <div class="veld">
+                        <label for="datum">Datum</label>
+                        <input type="date" id="datum" name="datum" required>
+                    </div>
+                    <div class="veld">
+                        <label for="start_tijd">Van</label>
+                        <input type="time" id="start_tijd" name="start_tijd">
+                    </div>
+                    <div class="veld">
+                        <label for="eind_tijd">Tot</label>
+                        <input type="time" id="eind_tijd" name="eind_tijd">
+                    </div>
+                </div>
+
+                <div class="veld">
+                    <label for="locatie">Locatie</label>
+                    <input type="text" id="locatie" name="locatie" maxlength="120">
+                </div>
+
+                <div class="veld">
+                    <label for="omschrijving">Omschrijving <span class="veld__optioneel">(optioneel)</span></label>
+                    <textarea id="omschrijving" name="omschrijving"></textarea>
+                </div>
+
+                <button type="submit" class="knop-primair">
+                    Event opslaan
+                    <span class="knop-primair__vierkant" data-icoon="plus"></span>
+                </button>
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="assets/js/iconen.js"></script>
+<script src="assets/js/lijsten.js"></script>
+<script src="assets/js/opmaak.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/chrome.js"></script>
+<script src="assets/js/events.js"></script>
+</body>
+</html>
