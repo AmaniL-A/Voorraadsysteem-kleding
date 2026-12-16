@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     } catch (PDOException $ex) {
-        flash_set($ex->getCode() === '23000'
+       flash_set(($ex->errorInfo[0] ?? '') === '23000'
             ? 'Deze categorie bestaat al of is nog in gebruik.'
             : 'Er ging iets mis.', 'err');
         error_log($ex->getMessage());
