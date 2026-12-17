@@ -255,7 +255,7 @@ CREATE TABLE `login` (
 
 LOCK TABLES `login` WRITE;
 /*!40000 ALTER TABLE `login` DISABLE KEYS */;
-INSERT INTO `login` VALUES (26,'Admin','Admin','admin.admin','$2y$10$2M90BWynBv0HH47/gw5sA.ppiIQMyBCz3NuZfUPNhEHgPQ6J32EIq','admin',NULL,1,NULL,'2026-12-16 15:00:07');
+INSERT INTO `login` VALUES (26,'Admin','Admin','admin.admin','$2y$10$B0bFnV0/X2AOjdxoH8L8SOocfpDeuy7y/tGo9bbmkzyzQ/deHBKlC','admin',NULL,0,NULL,'2026-12-16 15:00:07');
 /*!40000 ALTER TABLE `login` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `maten`;

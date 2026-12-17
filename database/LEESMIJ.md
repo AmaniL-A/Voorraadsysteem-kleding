@@ -9,15 +9,16 @@
    kledingstukken, tellingen, events of andere accounts in.
 3. Kopieer `includes/config.example.php` naar `includes/config.php` en vul de
    gegevens van de database in. Dat bestand staat in `.gitignore` en hoort daar ook.
-4. Log meteen in. Dat moet direct na de installatie, want het eerste wachtwoord
-   staat in dit project:
+4. Log in als admin:
 
    | Voornaam | Achternaam | Wachtwoord |
    |---|---|---|
-   | `admin` | `admin` | `admin135` |
+   | `admin` | `admin` | `adminFREE` |
 
-   Je moet dan meteen een eigen wachtwoord kiezen. Daarna maakt de admin onder
-   **Accounts** de docenten en studenten aan.
+   Dit is het definitieve wachtwoord; je hoeft het niet te wijzigen. Het staat
+   wel in dit project, dus iedereen die de code heeft, kent het. Wil de shop dat
+   niet, kies dan via **Wachtwoord wijzigen** in het menu een ander.
+   Daarna maakt de admin onder **Accounts** de docenten en studenten aan.
 
 De migraties hieronder zijn dan niet nodig: die zitten al in `tffs_oplevering.sql`.
 

@@ -12,6 +12,7 @@ const MELDINGEN = {
   reservering_weg: (r) => `${r.code} staat weer in de winkel.`,
   terugzetten:     (r) => `${r.code} staat weer in de winkel.`,
   gevonden:        (r) => `${r.code} is weer gevonden en staat in de winkel.`,
+  verwijderen:     (r) => `${r.code} (${r.item}, maat ${r.maat}) is uit de voorraad verwijderd.`,
 };
 
 (async () => {
@@ -217,7 +218,10 @@ const MELDINGEN = {
         </div>` : ''}
       <div class="detail__acties">${knoppenVoor(d).map(([actie, label, zwart]) => `
         <button type="button" class="kaartknop${zwart ? ' kaartknop--zwart' : ''}" data-code="${esc(d.code)}" data-actie="${actie}">${esc(label)}</button>`).join('')}
-      </div>`;
+      </div>
+      ${ik.rol === 'admin' ? `
+        <button type="button" class="detail__verwijder" data-verwijder="${esc(d.code)}"
+          data-omschrijving="${esc(`${d.item}, maat ${d.maat}`)}">${icoon('verwijderen')} Verwijderen uit voorraad</button>` : ''}`;
   }
 
   async function toonDetail(code) {
@@ -230,9 +234,16 @@ const MELDINGEN = {
           await startActie(knop.dataset.code, knop.dataset.actie);
         });
       });
+      vensterVak.querySelector('[data-verwijder]')?.addEventListener('click', async (ev) => {
+        const knop = ev.currentTarget;
+        if (!confirm(`${knop.dataset.verwijder} (${knop.dataset.omschrijving}) definitief verwijderen?\n\n`
+                   + 'Dit kan niet ongedaan worden. Het blijft wel zichtbaar in het logboek.')) return;
+        venster.close();
+        await wijzig(knop.dataset.verwijder, 'verwijderen');
+      });
       venster.showModal();
       if (beweegt()) {
-        gsap.from(venster, { y: 16, opacity: 0, duration: 0.25, ease: 'power2.out' });
+        gsap.fromTo(venster, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'power2.out', overwrite: true });
       }
     } catch (e) {
       meldFout(e);

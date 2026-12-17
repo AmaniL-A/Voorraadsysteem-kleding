@@ -29,8 +29,11 @@
     });
 
     const paneel = panelen.find((p) => Number(p.dataset.paneel) === nieuw);
-    if (beweegt()) gsap.from(paneel, { x: 24, opacity: 0, duration: 0.3, ease: 'power2.out' });
-    paneel.querySelector('button, select, input')?.focus({ preventScroll: true });
+    if (beweegt()) {
+      gsap.fromTo(paneel, { x: 24, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.3, ease: 'power2.out', overwrite: true, clearProps: 'transform' });
+    }
+    if (viaToetsenbord) paneel.querySelector('button, select, input')?.focus({ preventScroll: true });
   }
 
   function tegel(letter, naam, bijKlik, gekozen) {

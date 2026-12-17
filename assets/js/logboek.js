@@ -6,6 +6,8 @@ const HANDELINGEN = {
   uitgeven:        { label: 'Uitgegeven',       zin: (r) => `gaf ${r.code} uit${r.betrof_naam ? ` aan ${r.betrof_naam}` : ''}` },
   terugzetten:     { label: 'Teruggezet',       zin: (r) => `zette ${r.code} terug in de winkel` },
   gevonden:        { label: 'Teruggevonden',    zin: (r) => `vond ${r.code} terug` },
+  verwijderd:      { label: 'Verwijderd',       zin: (r) => `verwijderde ${r.code} uit de voorraad` },
+  classificatie_weg: { label: 'Classificatie weg', zin: (r) => `verwijderde ${r.item}` },
   vermist:         { label: 'Vermist',          zin: (r) => `zette ${r.code} op vermist na een hertelling` },
 };
 

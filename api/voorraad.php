@@ -42,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'reservering_weg' => ['gereserveerd'],
         'terugzetten'     => ['uitgegeven'],
         'gevonden'        => ['vermist'],
+        'verwijderen'     => ['in_winkel', 'gereserveerd', 'uitgegeven', 'vermist'],
     ];
     if (!isset($toegestaan[$actie]) || !in_array($stuk['status'], $toegestaan[$actie], true)) {
         uit(['fout' => $stuk['code'] . ' staat op ' . STATUS_TEKST[$stuk['status']] . '. Dat kan niet.'], 422);
@@ -52,6 +53,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         && (int) $stuk['gereserveerd_voor'] !== (int) $g['id']) {
         uit(['fout' => $stuk['code'] . ' is gereserveerd voor ' . ($stuk['voor_naam'] ?: 'iemand anders')
                      . '. Alleen die persoon of een docent kan er iets mee.'], 403);
+    }
+
+    // Verwijderen: alleen de admin, bijvoorbeeld voor iets dat per ongeluk of dubbel is ingevoerd.
+    if ($actie === 'verwijderen') {
+        if ($g['rol'] !== 'admin') {
+            uit(['fout' => 'Alleen de admin kan kledingstukken verwijderen.'], 403);
+        }
+        $inTelling = rij('SELECT 1 FROM hertelling_regels r
+                          JOIN hertellingen h ON h.hertellingID = r.hertellingID
+                          WHERE r.clothingID = ? AND h.afgerond_op IS NULL', [$stuk['clothingID']]);
+        if ($inTelling) {
+            uit(['fout' => $stuk['code'] . ' zit in de telling die nu loopt. Rond die eerst af of annuleer hem.'], 422);
+        }
+
+        db()->beginTransaction();
+        doe('DELETE FROM hertelling_regels WHERE clothingID = ?', [$stuk['clothingID']]);
+        doe('DELETE FROM clothing WHERE clothingID = ?', [$stuk['clothingID']]);
+        db()->commit();
+
+        log_actie($g, 'verwijderd', $stuk['code'], $stuk['item']);
+        uit(['ok' => true, 'code' => $stuk['code'], 'actie' => $actie, 'item' => $stuk['item'], 'maat' => $stuk['maat']]);
     }
 
     if ($actie === 'reserveren') {

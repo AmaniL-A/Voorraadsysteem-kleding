@@ -80,6 +80,7 @@
                     <label for="wachtwoord">Tijdelijk wachtwoord</label>
                     <div class="wwrij">
                         <input type="text" id="wachtwoord" name="wachtwoord" readonly data-wachtwoord>
+                        <button type="button" class="kopieerknop" data-kopieer="#wachtwoord" aria-label="Wachtwoord kopiëren" title="Kopiëren"></button>
                         <button type="button" class="knop-klein" data-nieuwww>Nieuw</button>
                     </div>
                 </div>
@@ -112,7 +113,8 @@
         <dl class="detail__lijst">
             <div class="detail__rij"><dt>Naam</dt><dd data-gnaam></dd></div>
             <div class="detail__rij"><dt>Inloggen met</dt><dd data-ginlog></dd></div>
-            <div class="detail__rij"><dt>Wachtwoord</dt><dd><span class="venster__ww" data-gww></span></dd></div>
+            <div class="detail__rij"><dt>Wachtwoord</dt><dd class="venster__wwrij"><span class="venster__ww" id="gww" data-gww></span>
+                <button type="button" class="kopieerknop" data-kopieer="#gww" aria-label="Wachtwoord kopiëren" title="Kopiëren"></button></dd></div>
         </dl>
 
         <div class="venster__acties">

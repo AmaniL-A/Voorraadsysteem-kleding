@@ -28,7 +28,6 @@
     if (!d.lopend) {
       startform.hidden = !d.magStarten;
       document.querySelector('[data-geenrechten]').hidden = d.magStarten;
-      animeerKop();
       return;
     }
 
@@ -44,7 +43,6 @@
 
     tekenRegels(d.regels);
     zetVoortgang(getoond.waarde, false);
-    animeerKop();
   }
 
   function tekenVorige(vorige) {

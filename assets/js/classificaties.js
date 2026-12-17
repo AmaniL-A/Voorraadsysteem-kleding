@@ -1,7 +1,9 @@
 const ALFABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 (async () => {
-  if (!await start('classificaties', ['docent', 'admin'])) return;
+  const ik = await start('classificaties', ['docent', 'admin']);
+  if (!ik) return;
+  const admin = ik.rol === 'admin';
 
   const form       = document.querySelector('[data-classificatieform]');
   const catlijst   = document.querySelector('[data-catlijst]');
@@ -64,14 +66,20 @@ const ALFABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
       return `
       <div class="catrij">
-        <button type="button" class="catrij__knop" data-open="${c.id}" aria-expanded="${isOpen}">
-          <span class="catrij__badge${catLetters[c.letter] > 1 ? ' catrij__badge--dubbel' : ''}">${esc(c.letter)}</span>
-          <span class="catrij__naam">${esc(c.naam)}</span>
-          <span class="catrij__aantal">${items.length} ${items.length === 1 ? 'item' : 'items'}</span>
-          <span class="catrij__chevron" data-icoon="${isOpen ? 'chevron-op' : 'chevron-neer'}"></span>
-        </button>
+        <div class="catrij__kop">
+          <button type="button" class="catrij__knop" data-open="${c.id}" aria-expanded="${isOpen}">
+            <span class="catrij__badge${catLetters[c.letter] > 1 ? ' catrij__badge--dubbel' : ''}">${esc(c.letter)}</span>
+            <span class="catrij__naam">${esc(c.naam)}</span>
+            <span class="catrij__aantal">${items.length} ${items.length === 1 ? 'item' : 'items'}</span>
+            <span class="catrij__chevron" data-icoon="${isOpen ? 'chevron-op' : 'chevron-neer'}"></span>
+          </button>
+          ${admin ? `<button type="button" class="catrij__weg" data-wegcat="${c.id}" data-naam="${esc(c.naam)}" data-aantal="${items.length}"
+            aria-label="Categorie ${esc(c.naam)} verwijderen" title="Categorie verwijderen" data-icoon="verwijderen"></button>` : ''}
+        </div>
         ${isOpen ? `<div class="itemchips">${items.map((i) => `
-          <span class="itemchip">${esc(i.naam)}<b class="${itemLetters[i.letter] > 1 ? 'itemchip__dubbel' : ''}">${esc(i.letter)}</b></span>`).join('')}</div>` : ''}
+          <span class="itemchip">${esc(i.naam)}<b class="${itemLetters[i.letter] > 1 ? 'itemchip__dubbel' : ''}">${esc(i.letter)}</b>${admin ? `
+            <button type="button" class="itemchip__weg" data-wegitem="${i.id}" data-naam="${esc(i.naam)}"
+              aria-label="Item ${esc(i.naam)} verwijderen" title="Item verwijderen">&times;</button>` : ''}</span>`).join('')}</div>` : ''}
       </div>`;
     }).join('');
 
@@ -85,8 +93,32 @@ const ALFABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
       });
     });
 
+    catlijst.querySelectorAll('[data-wegcat]').forEach((knop) => {
+      knop.addEventListener('click', () => {
+        const n = Number(knop.dataset.aantal);
+        const vraag = `Categorie ${knop.dataset.naam} verwijderen?`
+          + (n ? `\n\nDe ${n} ${n === 1 ? 'item' : 'items'} erin ${n === 1 ? 'gaat' : 'gaan'} ook weg.` : '');
+        verwijder('categorie', knop.dataset.wegcat, vraag);
+      });
+    });
+    catlijst.querySelectorAll('[data-wegitem]').forEach((knop) => {
+      knop.addEventListener('click', () => verwijder('item', knop.dataset.wegitem, `Item ${knop.dataset.naam} verwijderen?`));
+    });
+
     filterCategorieen();
     toonStatus();
+  }
+
+  async function verwijder(wat, id, vraag) {
+    if (!confirm(vraag)) return;
+    try {
+      const r = await api.stuur('api/classificaties.php', { actie: 'verwijderen', soort: wat, id: Number(id) });
+      toonFlash({ type: 'ok', tekst: `Verwijderd: ${r.wat}.` });
+      if (wat === 'categorie' && Number(id) === open) open = 0;
+      await laad();
+      letter.value = stelVoor();
+      toonStatus();
+    } catch (e) { meldFout(e); }
   }
 
   function stelVoor() {

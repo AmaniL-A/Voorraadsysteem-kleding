@@ -1,9 +1,65 @@
 <?php
-// Alleen toevoegen. De lijst zelf komt uit api/lijsten.php.
+// Toevoegen (docent en admin) en verwijderen (alleen admin).
+// De lijst zelf komt uit api/lijsten.php.
 require __DIR__ . '/start.php';
 
-vereis_rol('docent', 'admin');
+$g  = vereis_rol('docent', 'admin');
 $in = vereis_post();
+
+if (($in['actie'] ?? '') === 'verwijderen') {
+    if ($g['rol'] !== 'admin') {
+        uit(['fout' => 'Alleen de admin kan categorieën en items verwijderen.'], 403);
+    }
+    $id = (int) ($in['id'] ?? 0);
+
+    if (($in['soort'] ?? '') === 'item') {
+        $item = rij("SELECT ct.clothingTypeID AS id, ct.typeName AS naam, c.categoryName AS categorie, c.afdeling
+                     FROM clothingType ct
+                     JOIN clothingType_category tc ON tc.clothingTypeID = ct.clothingTypeID
+                     JOIN category c ON c.categoryID = tc.categoryID
+                     WHERE ct.clothingTypeID = ?", [$id]);
+        if (!$item) {
+            uit(['fout' => 'Dat item bestaat niet (meer).'], 404);
+        }
+        $types = [$id];
+        $wat   = 'item ' . $item['afdeling'] . ' · ' . $item['categorie'] . ' · ' . $item['naam'];
+    } else {
+        $cat = rij('SELECT categoryID AS id, categoryName AS naam, afdeling FROM category WHERE categoryID = ?', [$id]);
+        if (!$cat) {
+            uit(['fout' => 'Die categorie bestaat niet (meer).'], 404);
+        }
+        $types = array_map('intval', array_column(
+            rijen('SELECT clothingTypeID FROM clothingType_category WHERE categoryID = ?', [$id]), 'clothingTypeID'));
+        $wat   = 'categorie ' . $cat['afdeling'] . ' · ' . $cat['naam'];
+    }
+
+    // Hangt er nog kleding onder (ook uitgegeven of vermist), dan niet:
+    // die kleding zou anders nergens meer bij horen.
+    if ($types) {
+        $plek = implode(',', array_fill(0, count($types), '?'));
+        $n = (int) rij("SELECT COUNT(*) AS n FROM clothing WHERE clothingTypeID IN ($plek)", $types)['n'];
+        if ($n > 0) {
+            uit(['fout' => 'Er ' . ($n === 1 ? 'hoort nog 1 kledingstuk' : "horen nog $n kledingstukken")
+                         . ' bij ' . (isset($cat) ? 'deze categorie' : 'dit item')
+                         . ' (ook uitgegeven of vermist telt mee). Verwijderen kan pas als er geen kleding meer bij hoort.'], 422);
+        }
+    }
+
+    db()->beginTransaction();
+    if ($types) {
+        doe("DELETE FROM clothingType_category WHERE clothingTypeID IN ($plek)", $types);
+        doe("DELETE FROM clothingType WHERE clothingTypeID IN ($plek)", $types);
+    }
+    if (isset($cat)) {
+        // Een oude telling van deze categorie blijft bestaan, zonder verwijzing.
+        doe('UPDATE hertellingen SET scope_categoryID = NULL WHERE scope_categoryID = ?', [$id]);
+        doe('DELETE FROM category WHERE categoryID = ?', [$id]);
+    }
+    db()->commit();
+
+    log_actie($g, 'classificatie_weg', null, $wat);
+    uit(['ok' => true, 'wat' => $wat, 'items' => isset($cat) ? count($types) : 1]);
+}
 
 $soort  = ($in['soort'] ?? 'categorie') === 'item' ? 'item' : 'categorie';
 $naam   = trim((string) ($in['naam'] ?? ''));

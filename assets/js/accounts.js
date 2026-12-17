@@ -24,6 +24,8 @@
     gVenster.showModal();
   }
 
+  zetKopieerKnoppen();
+
   document.querySelectorAll('[data-gegevenssluit]').forEach((knop) => {
     knop.addEventListener('click', () => gVenster.close());
   });
@@ -46,7 +48,7 @@
       <div class="cijfer"><span class="cijfer__waarde" data-waarde="${Number(d.cijfers.studenten)}">0</span><span class="cijfer__label">Studenten</span></div>
       <div class="cijfer"><span class="cijfer__waarde" data-waarde="${Number(d.cijfers.docenten)}">0</span><span class="cijfer__label">Docenten</span></div>
       <div class="cijfer"><span class="cijfer__waarde" data-waarde="${Number(d.cijfers.actief)}">0</span><span class="cijfer__label">Actief deze week</span></div>
-      <div class="cijfer cijfer--zwart"><span class="cijfer__waarde" data-waarde="1">0</span><span class="cijfer__label">Admin (jij)</span></div>`;
+      <div class="cijfer cijfer--zwart"><span class="cijfer__waarde" data-waarde="1">0</span><span class="cijfer__label">Admin</span></div>`;
     telOp(cijfers);
 
     if (!form.wachtwoord.value) form.wachtwoord.value = d.wachtwoord;
